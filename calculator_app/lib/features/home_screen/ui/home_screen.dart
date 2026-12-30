@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'result_screen.dart';
-
+import 'package:calculator_app/calculator_app.dart';
+import '../../result_screen/ui/result_screen.dart';
 
 enum Gender { male, female }
 
@@ -22,22 +22,42 @@ class _HomeScreenState extends State<HomeScreen> {
   static const Color accentPink = Color(0xFFE83D67);
   static const Color mutedText = Color(0xFF8B8C9E);
 
+  void _toggleTheme() {
+    themeNotifier.value =
+        themeNotifier.value == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: isDark ? Colors.black : Colors.white,
       appBar: AppBar(
         backgroundColor: darkCard,
         elevation: 4,
         centerTitle: true,
-        title: const Text('BMI Calculator',style:TextStyle(
-          color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+        title: const Text(
+          'BMI Calculator',
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
         ),
+        actions: [
+          IconButton(
+            onPressed: _toggleTheme,
+            icon: Icon(
+              isDark ? Icons.light_mode : Icons.dark_mode,
+              color: Colors.white,
+            ),
+          ),
+        ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -62,16 +82,21 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               child: Container(
-                decoration: BoxDecoration(color: midCard, borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(
+                  color: midCard,
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    const Text('Height', style: TextStyle(fontSize: 18, color: mutedText)),
+                    const Text(
+                      'Height',
+                      style: TextStyle(fontSize: 18, color: mutedText),
+                    ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -79,10 +104,17 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(
                           '$height',
-                          style: const TextStyle(fontSize: 45, fontWeight: FontWeight.bold, color: Colors.white),
+                          style: const TextStyle(
+                            fontSize: 45,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
                         ),
                         const SizedBox(width: 4),
-                        const Text('cm', style: TextStyle(fontSize: 16, color: Colors.white)),
+                        const Text(
+                          'cm',
+                          style: TextStyle(fontSize: 16, color: Colors.white),
+                        ),
                       ],
                     ),
                     SliderTheme(
@@ -91,7 +123,9 @@ class _HomeScreenState extends State<HomeScreen> {
                         inactiveTrackColor: Colors.white,
                         thumbColor: accentPink,
                         overlayColor: accentPink.withAlpha(40),
-                        thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7.0),
+                        thumbShape: const RoundSliderThumbShape(
+                          enabledThumbRadius: 7.0,
+                        ),
                         trackHeight: 2.0,
                       ),
                       child: Slider(
@@ -106,7 +140,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
           Expanded(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -135,8 +168,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
-
-
           GestureDetector(
             onTap: () {
               Navigator.push(
@@ -157,7 +188,11 @@ class _HomeScreenState extends State<HomeScreen> {
               alignment: Alignment.center,
               child: const Text(
                 'Calculate',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
@@ -189,7 +224,10 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 8),
               Text(
                 label,
-                style: TextStyle(fontSize: 18, color: isSelected ? Colors.white : mutedText),
+                style: TextStyle(
+                  fontSize: 18,
+                  color: isSelected ? Colors.white : mutedText,
+                ),
               ),
             ],
           ),
@@ -207,7 +245,10 @@ class _HomeScreenState extends State<HomeScreen> {
   }) {
     return Expanded(
       child: Container(
-        decoration: BoxDecoration(color: cardColor, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(
+          color: cardColor,
+          borderRadius: BorderRadius.circular(12),
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -215,7 +256,11 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 4),
             Text(
               '$value',
-              style: const TextStyle(fontSize: 45, fontWeight: FontWeight.bold, color: Colors.white),
+              style: const TextStyle(
+                fontSize: 45,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
             ),
             const SizedBox(height: 8),
             Row(

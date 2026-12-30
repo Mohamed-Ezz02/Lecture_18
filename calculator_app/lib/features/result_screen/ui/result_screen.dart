@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'home_screen.dart';
+import 'package:calculator_app/calculator_app.dart';
+import '../../home_screen/ui/home_screen.dart';
 
 class ResultScreen extends StatelessWidget {
   const ResultScreen({
@@ -54,13 +55,19 @@ class ResultScreen extends StatelessWidget {
     return 'You Have a High Body Weight, Consult a Specialist for Guidance.';
   }
 
+  void _toggleTheme() {
+    themeNotifier.value =
+        themeNotifier.value == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+  }
+
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final bmi = _calculateBmi();
     final bmiFormatted = bmi.toStringAsFixed(1);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F7),
+      backgroundColor: isDark ? Colors.black : Colors.white,
       appBar: AppBar(
         backgroundColor: darkAppBar,
         elevation: 4,
@@ -68,8 +75,21 @@ class ResultScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: const Text(
           'BMI Calculator',
-          style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+          style: TextStyle(
+            color: Colors.white,
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
         ),
+        actions: [
+          IconButton(
+            onPressed: _toggleTheme,
+            icon: Icon(
+              isDark ? Icons.light_mode : Icons.dark_mode,
+              color: Colors.white,
+            ),
+          ),
+        ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -82,7 +102,13 @@ class ResultScreen extends StatelessWidget {
                 fontSize: 34,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
-                shadows: [Shadow(color: Color(0x26000000), blurRadius: 4, offset: Offset(0, 2))],
+                shadows: [
+                  Shadow(
+                    color: Color(0x26000000),
+                    blurRadius: 4,
+                    offset: Offset(0, 2),
+                  ),
+                ],
               ),
             ),
           ),
@@ -136,8 +162,13 @@ class ResultScreen extends StatelessWidget {
               height: 75,
               color: accentPink,
               alignment: Alignment.center,
-              child: const Text('Re - Calculate',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white),
+              child: const Text(
+                'Re - Calculate',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ),
           ),
